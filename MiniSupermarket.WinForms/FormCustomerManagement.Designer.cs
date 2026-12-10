@@ -75,7 +75,7 @@
             // 
             txtAddress.Location = new Point(949, 35);
             txtAddress.Name = "txtAddress";
-            txtAddress.Size = new Size(308, 27);
+            txtAddress.Size = new Size(328, 27);
             txtAddress.TabIndex = 3;
             // 
             // txtRewardPoints
@@ -96,7 +96,7 @@
             // 
             // btnAdd
             // 
-            btnAdd.Location = new Point(871, 109);
+            btnAdd.Location = new Point(949, 107);
             btnAdd.Name = "btnAdd";
             btnAdd.Size = new Size(94, 29);
             btnAdd.TabIndex = 6;
@@ -106,7 +106,7 @@
             // 
             // btnUpdate
             // 
-            btnUpdate.Location = new Point(1019, 109);
+            btnUpdate.Location = new Point(1074, 107);
             btnUpdate.Name = "btnUpdate";
             btnUpdate.Size = new Size(94, 29);
             btnUpdate.TabIndex = 7;
@@ -116,7 +116,7 @@
             // 
             // btnDelete
             // 
-            btnDelete.Location = new Point(1163, 109);
+            btnDelete.Location = new Point(1183, 107);
             btnDelete.Name = "btnDelete";
             btnDelete.Size = new Size(94, 29);
             btnDelete.TabIndex = 8;
@@ -126,15 +126,15 @@
             // 
             // txtKeyword
             // 
-            txtKeyword.Location = new Point(52, 224);
+            txtKeyword.Location = new Point(294, 456);
             txtKeyword.Name = "txtKeyword";
-            txtKeyword.Size = new Size(726, 27);
+            txtKeyword.Size = new Size(427, 27);
             txtKeyword.TabIndex = 9;
             txtKeyword.Text = "Nhập tên hoặc số điện thoại";
             // 
             // btnSearch
             // 
-            btnSearch.Location = new Point(871, 222);
+            btnSearch.Location = new Point(752, 455);
             btnSearch.Name = "btnSearch";
             btnSearch.Size = new Size(94, 29);
             btnSearch.TabIndex = 10;
@@ -144,7 +144,7 @@
             // 
             // btnLoad
             // 
-            btnLoad.Location = new Point(1033, 222);
+            btnLoad.Location = new Point(884, 164);
             btnLoad.Name = "btnLoad";
             btnLoad.Size = new Size(94, 29);
             btnLoad.TabIndex = 11;
@@ -156,12 +156,12 @@
             // 
             dgvCustomers.AllowUserToAddRows = false;
             dgvCustomers.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvCustomers.Location = new Point(52, 315);
+            dgvCustomers.Location = new Point(52, 164);
             dgvCustomers.Name = "dgvCustomers";
             dgvCustomers.ReadOnly = true;
             dgvCustomers.RowHeadersWidth = 51;
             dgvCustomers.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvCustomers.Size = new Size(1205, 307);
+            dgvCustomers.Size = new Size(794, 247);
             dgvCustomers.TabIndex = 12;
             dgvCustomers.CellClick += dgvCustomers_CellClick;
             // 

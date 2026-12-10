@@ -43,33 +43,33 @@
             // 
             // txtId
             // 
-            txtId.Location = new Point(821, 149);
+            txtId.Location = new Point(12, 117);
             txtId.Name = "txtId";
-            txtId.Size = new Size(387, 27);
+            txtId.Size = new Size(222, 27);
             txtId.TabIndex = 0;
             txtId.Text = "Mã hàng";
             // 
             // txtCategoryName
             // 
-            txtCategoryName.Location = new Point(821, 261);
+            txtCategoryName.Location = new Point(12, 208);
             txtCategoryName.Name = "txtCategoryName";
-            txtCategoryName.Size = new Size(387, 27);
+            txtCategoryName.Size = new Size(222, 27);
             txtCategoryName.TabIndex = 1;
             txtCategoryName.Text = "Tên nhóm hàng";
             // 
             // txtDescription
             // 
-            txtDescription.Location = new Point(821, 378);
+            txtDescription.Location = new Point(3, 334);
             txtDescription.Name = "txtDescription";
-            txtDescription.Size = new Size(387, 27);
+            txtDescription.Size = new Size(231, 27);
             txtDescription.TabIndex = 2;
             txtDescription.Text = "Mô tả";
             // 
             // txtKeyword
             // 
-            txtKeyword.Location = new Point(53, 52);
+            txtKeyword.Location = new Point(521, 12);
             txtKeyword.Name = "txtKeyword";
-            txtKeyword.Size = new Size(950, 27);
+            txtKeyword.Size = new Size(487, 27);
             txtKeyword.TabIndex = 3;
             txtKeyword.Text = "Tìm kiếm";
             txtKeyword.TextChanged += txtKeyword_TextChanged;
@@ -106,7 +106,7 @@
             // 
             // btnSearch
             // 
-            btnSearch.Location = new Point(1054, 50);
+            btnSearch.Location = new Point(1041, 12);
             btnSearch.Name = "btnSearch";
             btnSearch.Size = new Size(94, 29);
             btnSearch.TabIndex = 7;
@@ -116,7 +116,7 @@
             // 
             // btnLoad
             // 
-            btnLoad.Location = new Point(1178, 50);
+            btnLoad.Location = new Point(1230, 12);
             btnLoad.Name = "btnLoad";
             btnLoad.Size = new Size(94, 29);
             btnLoad.TabIndex = 8;
@@ -127,7 +127,7 @@
             // dgvCategories
             // 
             dgvCategories.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvCategories.Location = new Point(53, 127);
+            dgvCategories.Location = new Point(250, 117);
             dgvCategories.Name = "dgvCategories";
             dgvCategories.RowHeadersWidth = 51;
             dgvCategories.Size = new Size(705, 314);
@@ -151,7 +151,7 @@
             Controls.Add(txtId);
             Name = "FormCategoryManagement";
             Text = "FormCategoryManagement";
-            Load += FormCategoryManagement_Load_1;
+            Load += FormCategoryManagement_Load;
             Click += FormCategoryManagement_Load;
             ((System.ComponentModel.ISupportInitialize)dgvCategories).EndInit();
             ResumeLayout(false);
