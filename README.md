@@ -1,6 +1,8 @@
 ﻿# 🛒 HỆ THỐNG QUẢN LÝ SIÊU THỊ MINI (MINISUPERMARKET SYSTEM)
 Họ Và Tên Sinh Viên: **Lê Nguyễn Minh Triết**
 MSSV: **2124110195**
+Lớp:CCQ2411F
+
 > **Môn học:** Lập trình Ứng dụng .NET Core (Mã môn: 229162)  
 > **Bài thực hành:** Buổi 1 – Xây dựng RESTful Web API (In-Memory) & Kết nối WinForms Client (CRUD)
 
