@@ -17,23 +17,32 @@ namespace MiniSupermarket.API.Controllers
             _configuration = configuration;
         }
 
+        // Danh sách tài khoản mẫu (mật khẩu chung 123456)
+        private static readonly Dictionary<string, string> _demoUsers =
+            new(StringComparer.OrdinalIgnoreCase)
+        {
+    // Tài khoản trong đề của thầy
+    { "admin01", "Admin" },
+    { "cashier01", "Cashier" },
+    { "ware01", "Warehouse" },
+    // Tài khoản đang có trong database của bạn
+    { "admin", "Admin" },
+    { "cashier", "Cashier" },
+    { "warehouse01", "Warehouse" },
+    { "warehouse02", "Warehouse" },
+    { "warehouse03", "Warehouse" },
+        };
+
         // Endpoint Đăng nhập: POST /api/auth/login
         [HttpPost("login")]
         public IActionResult Login([FromBody] LoginRequestDto request)
         {
-            // Kiểm tra tài khoản mẫu (Trong thực tế sẽ truy vấn qua EF Core / SQL Server)
-            if (request.Username == "admin" && request.Password == "123456")
+            if (request.Password == "123456" && _demoUsers.TryGetValue(request.Username, out var role))
             {
-                var token = GenerateJwtToken(request.Username, "Admin");
-                return Ok(new { success = true, token = token, role = "Admin" });
-            }
-            else if (request.Username == "cashier" && request.Password == "123456")
-            {
-                var token = GenerateJwtToken(request.Username, "Cashier");
-                return Ok(new { success = true, token = token, role = "Cashier" });
+                var token = GenerateJwtToken(request.Username, role);
+                return Ok(new { success = true, token = token, role = role });
             }
 
-            // Trả về mã 401 nếu sai thông tin đăng nhập
             return Unauthorized(new { success = false, message = "Sai tài khoản hoặc mật khẩu!" });
         }
 

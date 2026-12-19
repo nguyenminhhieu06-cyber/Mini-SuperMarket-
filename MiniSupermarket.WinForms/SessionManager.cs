@@ -10,8 +10,11 @@ namespace MiniSupermarket.WinForms
         // Lưu trữ JWT Token nhận từ Server sau khi đăng nhập thành công
         public static string JwtToken { get; set; } = string.Empty;
 
-        // Lưu trữ vai trò người dùng (Admin / Cashier) để phân quyền giao diện
+        // Lưu trữ vai trò người dùng (Admin / Cashier / Warehouse) để phân quyền giao diện
         public static string CurrentRole { get; set; } = string.Empty;
+
+        // THÊM: tên đăng nhập hiện tại, FormMainShell/FormPOS/FormUserManagement cần dùng
+        public static string CurrentUsername { get; set; } = string.Empty;
     }
 
     // Lớp dịch vụ hỗ trợ gọi API đăng nhập và gọi dữ liệu có gắn kèm Bearer Token
@@ -19,8 +22,22 @@ namespace MiniSupermarket.WinForms
     {
         private static readonly HttpClient _client = new HttpClient
         {
-            BaseAddress = new Uri("https://localhost:7033/api/") // Nhớ chỉnh số Port khớp với API của bạn
+            BaseAddress = new Uri("https://localhost:7036/api/") // Nhớ chỉnh số Port khớp với API của bạn
         };
+
+        // THÊM: HttpClient dùng chung, tự gắn Bearer Token mỗi lần được gọi
+        public static HttpClient Client
+        {
+            get
+            {
+                if (!string.IsNullOrEmpty(SessionManager.JwtToken))
+                {
+                    _client.DefaultRequestHeaders.Authorization =
+                        new AuthenticationHeaderValue("Bearer", SessionManager.JwtToken);
+                }
+                return _client;
+            }
+        }
 
         // Hàm gọi API đăng nhập lấy Token
         public static async Task<bool> LoginAsync(string username, string password)
@@ -34,6 +51,7 @@ namespace MiniSupermarket.WinForms
                 using var doc = JsonDocument.Parse(jsonString);
                 SessionManager.JwtToken = doc.RootElement.GetProperty("token").GetString() ?? string.Empty;
                 SessionManager.CurrentRole = doc.RootElement.GetProperty("role").GetString() ?? string.Empty;
+                SessionManager.CurrentUsername = username; // THÊM: lưu tên đăng nhập
                 return true;
             }
             return false;
@@ -53,8 +71,7 @@ namespace MiniSupermarket.WinForms
             {
                 throw new Exception("Phiên làm việc hết hạn hoặc chưa đăng nhập!");
             }
-            throw new Exception("Lỗi khi gọi dữ liệu từ Server.")
-    ;
+            throw new Exception("Lỗi khi gọi dữ liệu từ Server.");
         }
     }
 }
